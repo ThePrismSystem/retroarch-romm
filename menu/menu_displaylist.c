@@ -15268,6 +15268,16 @@ bool menu_displaylist_ctl(enum menu_displaylist_ctl_state type,
                            MENU_SETTING_ACTION, 0, 0, NULL))
                      count++;
 
+#ifdef HAVE_ROMM
+               if (!settings->bools.kiosk_mode_enable)
+                  if (menu_entries_append(info->list,
+                           msg_hash_to_str(MENU_ENUM_LABEL_VALUE_ROMM),
+                           msg_hash_to_str(MENU_ENUM_LABEL_ROMM),
+                           MENU_ENUM_LABEL_ROMM,
+                           MENU_SETTING_ACTION, 0, 0, NULL))
+                     count++;
+#endif
+
 #ifdef HAVE_NETWORKING
                if (settings->bools.menu_content_show_netplay)
                   if (MENU_DISPLAYLIST_PARSE_SETTINGS_ENUM(info->list,

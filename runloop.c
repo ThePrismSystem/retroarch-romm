@@ -243,6 +243,11 @@
 #include "ai/game_ai.h"
 #endif
 
+#ifdef HAVE_ROMM
+#include <vfs/vfs_implementation_romm.h>
+#include "romm/romm.h"
+#endif
+
 #define SHADER_FILE_WATCH_DELAY_MSEC 500
 
 #define QUIT_DELAY_USEC 3 * 1000000 /* 3 seconds */
@@ -4137,6 +4142,10 @@ void runloop_event_deinit_core(void)
 #ifdef HAVE_NETWORKING
    netplay_driver_ctl(RARCH_NETPLAY_CTL_SET_CORE_PACKET_INTERFACE, NULL);
 #endif
+
+#ifdef HAVE_ROMM
+   romm_content_closed();
+#endif
 }
 
 static bool runloop_path_init_subsystem(runloop_state_t *runloop_st)
@@ -7405,6 +7414,10 @@ int runloop_iterate(void)
          core_run();
    }
 
+#ifdef HAVE_ROMM
+   romm_frame_shown();
+#endif
+
    /* Increment runtime tick counter after each call to
     * core_run() or run_ahead() */
    runloop_st->core_runtime_usec += runloop_core_runtime_tick(
@@ -8207,6 +8220,20 @@ void runloop_path_set_redirect(settings_t *settings,
       fill_pathname_parent_dir_name(content_dir_name,
             runloop_st->runtime_content_path_basename,
             sizeof(content_dir_name));
+
+#ifdef HAVE_ROMM
+   /* Games on RomM have no folder to write to. Their
+    * folder in the library is named like that of a
+    * game that is kept here */
+   if (retro_vfs_path_is_romm(runloop_st->runtime_content_path_basename))
+   {
+      if (!string_is_empty(content_dir_name))
+         romm_platform_folder(runloop_st->runtime_content_path_basename,
+               content_dir_name, sizeof(content_dir_name));
+      savefiles_in_content_dir  = false;
+      savestates_in_content_dir = false;
+   }
+#endif
 
    /* Set savefile directory if empty to content directory */
    if (     string_is_empty(intermediate_savefile_dir)

@@ -1,0 +1,96 @@
+Sony - PlayStation	psx ps1 playstation	swanstation! mednafen_psx_hw! pcsx_rearmed	exe psexe cue bin img iso chd pbp ecm mds psf m3u toc ccd mdf cbn zip 7z
+Sony - PlayStation Portable	psp psp-minis	ppsspp	elf iso cso prx pbp chd zip 7z
+Sega - Saturn	saturn saturnjp	mednafen_saturn! yabasanshiro! yabause	ccd chd cue toc m3u bin iso mds zip 7z
+Sega - Dreamcast	dc dreamcast	flycast	chd cdi elf bin cue gdi lst zip dat 7z m3u
+Sega - Naomi	naomi naomigd	flycast	chd cdi elf bin cue gdi lst zip dat 7z m3u
+Sega - Naomi 2	naomi2	flycast	chd cdi elf bin cue gdi lst zip dat 7z m3u
+Atomiswave	atomiswave	flycast	chd cdi elf bin cue gdi lst zip dat 7z m3u
+Sega - Mega-CD - Sega CD	segacd megacd megacdjp segacd32	genesis_plus_gx picodrive	mdx md smd gen bin cue iso sms bms gg sg 68k sgd chd m3u 32x sc pco zip 7z
+Sega - Mega Drive - Genesis	genesis megadrive megadrivejp	genesis_plus_gx picodrive blastem	mdx md smd gen bin cue iso sms bms gg sg 68k sgd chd m3u 32x sc pco zip 7z
+Sega - 32X	sega32 sega32x sega32xjp sega32xna	picodrive	bin gen smd md 32x cue iso chd sms gg sg sc m3u 68k sgd pco zip 7z
+Sega - Master System - Mark III	sms mastersystem mark3	genesis_plus_gx gearsystem picodrive smsplus	mdx md smd gen bin cue iso sms bms gg sg 68k sgd chd m3u rom 32x sc pco col zip 7z
+Sega - Game Gear	gamegear	genesis_plus_gx gearsystem smsplus	mdx md smd gen bin cue iso sms bms gg sg 68k sgd chd m3u rom col zip 7z
+Sega - SG-1000	sg1000 sg-1000 sc3000	genesis_plus_gx gearsystem bluemsx	mdx md smd gen bin cue iso sms bms gg sg 68k sgd chd m3u rom ri mx1 mx2 dsk col sc sf cas zip 7z
+Sega - PICO	sega-pico pico-sega	genesis_plus_gx picodrive	mdx md smd gen bin cue iso sms bms gg sg 68k sgd chd m3u 32x sc pco zip 7z
+Nintendo - Super Nintendo Entertainment System	snes sfam sfc snesna	snes9x bsnes mesen-s	smc sfc swc fig bs st gb gbc zip 7z
+Nintendo - Satellaview	satellaview	snes9x bsnes	smc sfc swc fig bs st gb gbc zip 7z
+Nintendo - Sufami Turbo	sufami-turbo sufami	snes9x bsnes	smc sfc swc fig bs st gb gbc zip 7z
+Nintendo - Nintendo 64	n64	mupen64plus_next_gles3 parallel_n64	n64 v64 z64 ndd bin u1 zip 7z
+Nintendo - Nintendo 64DD	64dd n64dd	parallel_n64	n64 v64 z64 bin u1 ndd zip 7z
+Nintendo - Nintendo Entertainment System	nes famicom	mesen fceumm nestopia	nes fds unf unif zip 7z
+Nintendo - Family Computer Disk System	fds	mesen fceumm nestopia	nes fds unf unif zip 7z
+Nintendo - Game Boy	gb sgb	gambatte mgba sameboy	gb gbc dmg gba zip 7z
+Nintendo - Game Boy Color	gbc	gambatte mgba sameboy	gb gbc dmg gba zip 7z
+Nintendo - Game Boy Advance	gba	mgba vbam gpsp	gb gbc gba dmg cgb sgb bin zip 7z
+Nintendo - Nintendo DS	nds	melondsds desmume	nds ids dsi bin zip 7z
+Nintendo - Nintendo DSi	nintendo-dsi	melondsds	nds ids dsi zip 7z
+Nintendo - Virtual Boy	virtualboy	mednafen_vb	vb vboy bin zip 7z
+Nintendo - Pokemon Mini	pokemon-mini pokemini	pokemini	min zip 7z
+Handheld Electronic Game	g-and-w gameandwatch handheld-electronic-lcd lcdgames	gw	mgw zip 7z
+NEC - PC Engine - TurboGrafx 16	tg16 pcengine	mednafen_pce_fast mednafen_pce geargrafx	pce cue ccd chd toc m3u sgx zip 7z
+NEC - PC Engine CD - TurboGrafx-CD	turbografx-cd tg-cd pcenginecd	mednafen_pce_fast mednafen_pce geargrafx	pce cue ccd chd toc m3u sgx zip 7z
+NEC - PC Engine SuperGrafx	supergrafx	mednafen_supergrafx mednafen_pce geargrafx	pce sgx cue ccd chd toc m3u zip 7z
+NEC - PC-FX	pc-fx pcfx	mednafen_pcfx	cue ccd toc chd zip 7z
+NEC - PC-98	pc-9800-series pc98	np2kai nekop2	d98 zip 98d fdi fdd 2hd tfd d88 88d hdm xdf dup cmd hdi thd nhd hdd hdn 7z
+NEC - PC-88	pc-8800-series pc88	quasi88	d88 u88 m3u zip 7z
+SNK - Neo Geo CD	neo-geo-cd neogeocd neogeocdjp	neocd	cue chd zip 7z
+SNK - Neo Geo	neogeoaes neogeomvs neogeo	fbneo geolith	zip 7z cue ccd neo
+SNK - Neo Geo Pocket	neo-geo-pocket ngp	mednafen_ngp race	ngp ngc ngpc npc zip 7z
+SNK - Neo Geo Pocket Color	neo-geo-pocket-color ngpc	mednafen_ngp race	ngp ngc ngpc npc zip 7z
+The 3DO Company - 3DO	3do	opera	iso bin chd cue zip 7z
+Atari - 2600	atari2600	stella stella2014	a26 bin zip 7z
+Atari - 5200	atari5200	a5200 atari800	a52 bin xfd atr dcm cas zip atx car rom com xex m3u 7z
+Atari - 7800	atari7800	prosystem	a78 bin cdf zip 7z
+Atari - 8-bit Family	atari800 atari8bit atarixe atari-xegs	atari800	xfd atr dcm cas bin a52 zip atx car rom com xex m3u 7z
+Atari - Jaguar	jaguar atarijaguar	virtualjaguar	j64 jag rom abs cof bin prg zip 7z
+Atari - Jaguar CD	atari-jaguar-cd atarijaguarcd	virtualjaguar	j64 jag rom abs cof bin prg zip 7z
+Atari - Lynx	lynx atarilynx	handy mednafen_lynx	lnx lyx o bll zip 7z
+Atari - ST	atari-st atarist	hatari	st msa zip stx dim ipf vhd gem ide m3u 7z
+Bandai - WonderSwan	wonderswan	mednafen_wswan	ws wsc pc2 pcv2 zip 7z
+Bandai - WonderSwan Color	wonderswan-color wonderswancolor	mednafen_wswan	ws wsc pc2 pcv2 zip 7z
+Coleco - ColecoVision	colecovision	gearcoleco bluemsx	col cv bin rom ri mx1 mx2 dsk sg sc sf cas m3u zip 7z
+Mattel - Intellivision	intellivision	freeintv	int bin rom zip 7z
+Magnavox - Odyssey2	odyssey-2 odyssey2	o2em	bin zip 7z
+Philips - Videopac+	videopac-g7400 videopac	o2em	bin zip 7z
+GCE - Vectrex	vectrex	vecx	bin vec zip 7z
+Fairchild - Channel F	fairchild-channel-f channelf	freechaf	bin chf zip 7z
+Epoch - Super Cassette Vision	epoch-super-cassette-vision scv	emuscv	cart bin rom 0 zip 7z
+Watara - Supervision	supervision	potator	bin sv zip 7z
+Creatronic - Mega Duck	mega-duck-slash-cougar-boy megaduck	sameduck	bin duck zip 7z
+Arduboy Inc - Arduboy	arduboy	arduous ardens	hex arduboy zip 7z
+Uzebox	uzebox	uzem	uze zip 7z
+Philips - CD-i	philips-cd-i cdimono1	same_cdi	chd iso cue zip 7z
+Commodore - Amiga	amiga amiga1200 amiga600	puae puae2021	adf adz dms fdi ipf hdf hdz lha slave info cue ccd nrg mds iso chd uae m3u zip 7z rp9 /
+Commodore - CD32	amiga-cd32 amigacd32	puae puae2021	adf adz dms fdi ipf hdf hdz lha slave info cue ccd nrg mds iso chd uae m3u zip 7z rp9 /
+Commodore - CDTV	commodore-cdtv cdtv	puae puae2021	adf adz dms fdi ipf hdf hdz lha slave info cue ccd nrg mds iso chd uae m3u zip 7z rp9 /
+Commodore - 64	c64	vice_x64sc vice_x64 frodo	d64 d71 d80 d81 d82 g64 g41 x64 t64 tap prg p00 crt bin zip gz d6z d7z d8z g6z g4z x6z cmd m3u vfl vsf nib nbz d2m d4m / lnx lyx 7z
+Commodore - VIC-20	vic-20 vic20	vice_xvic	d64 d71 d80 d81 d82 g64 g41 x64 t64 tap prg p00 crt bin zip gz d6z d7z d8z g6z g4z x6z cmd m3u vfl vsf nib nbz d2m d4m 20 40 60 a0 b0 rom / 7z
+Commodore - Plus-4	c-plus-4 c16	vice_xplus4	d64 d71 d80 d81 d82 g64 g41 x64 t64 tap prg p00 crt bin zip gz d6z d7z d8z g6z g4z x6z cmd m3u vfl vsf nib nbz d2m d4m / 7z
+Commodore - PET	cpet	vice_xpet	d64 d71 d80 d81 d82 g64 g41 x64 t64 tap prg p00 crt bin zip gz d6z d7z d8z g6z g4z x6z cmd m3u vfl vsf nib nbz d2m d4m / 7z
+Amstrad - CPC	acpc amstradcpc	cap32 crocods	dsk sna zip tap cdt voc cpr m3u kcr 7z
+Amstrad - GX4000	amstrad-gx4000 gx4000	cap32	dsk sna zip tap cdt voc cpr m3u 7z
+Apple - II	appleii apple2 apple	applewin	bin do dsk nib po gz woz zip 2mg 2img iie apl hdv yaml m3u 7z
+Microsoft - MSX	msx msx1	bluemsx fmsx	rom ri mx1 mx2 dsk col sg sc sf cas m3u fdi zip 7z
+Microsoft - MSX2	msx2 msx2plus msx-turbo msxturbor	bluemsx fmsx	rom ri mx1 mx2 dsk col sg sc sf cas m3u fdi zip 7z
+Spectravideo - SVI-318 - SVI-328	spectravideo	bluemsx	rom ri mx1 mx2 dsk col sg sc sf cas m3u zip 7z
+Sinclair - ZX Spectrum	zxs zxspectrum	fuse	tzx tap z80 rzx scl trd dsk dck sna szx zip 7z
+Sinclair - ZX 81	zx81	81	p tzx t81 zip 7z
+Sharp - X1	x1	x1	dx1 zip 2d 2hd tfd d88 88d hdm xdf dup tap cmd 7z
+Sharp - X68000	sharp-x68000 x68000	px68k	dim img d88 88d hdm dup 2hd xdf hdf cmd m3u zip 7z
+Thomson - MOTO	thomson-mo5 thomson-to moto to8	theodore	fd sap k7 m7 m5 rom zip 7z
+Enterprise - 128	enterprise	ep128emu_core	img dsk tap dtf com trn 128 bas cas cdt tzx wav tvcwav . zip 7z
+DOS	dos	dosbox_pure	zip dosz exe com bat iso chd cue ins img ima vhd jrc tc m3u m3u8 conf / 7z
+Mobile - J2ME	j2me	squirreljme	jar sqc jam jad kjx adf sec sto sp sp0 sp1 sp2 sp3 sp4 sp5 sp6 sp7 sp8 sp9 zip 7z
+ScummVM	scummvm	scummvm	 seuss's  abc #02 $00 (a) (b) 0 000 001 002 003 004 005 006 007 009 025 1 101 102 12 1c 2 2 us 25 26 3 34 4 455 5 512 6 8 84 85 86 87 99 99 (pg) acx ad adf adv aga ald all an ang ap ask aud avd avi bat bin blb bmv bnd bro bsf bun c c00 c06 c35 cab cat cc cd1 cel cfg cg1 cga chk cif clg clt clu cnf cnv cod cps crc crf csc csh cup cur d$$ d00 d64 dat def dfw dir dmu dnr dr1 drv dsk dxr ega emc enc ex1 exe ex_ fdt fkr fnt fon french gam gda german gjd gme gr2 gra grp h$$ hag he0 he1 he2 heb hello hep hex hpf hqr hrc ibk idx ims in inf ini itk l9 la0 lab lb lec lfl lib lic lng lzc m4b mac map mdt mhk mid mix mmm mor mpc mpl ms0 msg mt nl nut obj ogg opt out ovl p56 pak pal par pat pcx pgm ph1 pic pkd pmv prc prg qa r00 r02 raw red res rif rl2 rlb rom rrm rsc sav scn scr seq set shp shr sm0 sm1 smk snd sng sog sol sou sound spp squ stk str swp syn sys sys16 sax t64 tab tex thf tlk toc trs txt text v16 v56 vga vmd vmd-ra4j voc vqa w16 w32 wav win z z5 zfs a3c acd add ags alr apm asl b25c blorb bwu cas crm dcp doc dta fiad game gblorb gfx gmp img info j2 jac jpg mma mp3 msd nbf nib pth scummvm sdb slg spr st sub sym t3 taf tra ttf ulx vox wfn woz xfd xnw z1 z2 z3 z4 z4f z6 z8 z80 zblorb zip / 7z
+RPG Maker	rpg-maker easyrpg	easyrpg	ldb zip lzh easyrpg 7z
+Infocom - Z-Machine	z-machine zmachine	mojozork	dat z1 z3 zip 7z
+TIC-80	tic-80 tic80	tic80	tic zip 7z
+WASM-4	wasm-4 wasm4	wasm4	wasm zip 7z
+PICO-8	pico pico8	retro8	p8 png zip 7z
+LowRes NX	lowresnx	lowresnx	nx zip 7z
+Lutro	lutro	lutro	lutro love lua zip 7z
+ChaiLove	chailove	chailove	chai chailove zip 7z
+Vircon32	vircon32	vircon32	v32 zip 7z
+DOOM	doom	prboom	wad iwad pwad zip 7z
+FBNeo - Arcade Games	arcade fbneo fba cps cps1 cps2 cps3 consolearcade	fbneo mame2003_plus mame	zip 7z cue ccd cmd
+MAME	mame mame-advmame mess	mame2003_plus mame fbneo	zip cmd 7z cue ccd

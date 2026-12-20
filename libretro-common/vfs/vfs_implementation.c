@@ -217,6 +217,10 @@
 #include <vfs/vfs_implementation_saf.h>
 #endif
 
+#ifdef HAVE_ROMM
+#include <vfs/vfs_implementation_romm.h>
+#endif
+
 #if (defined(_POSIX_C_SOURCE) && (_POSIX_C_SOURCE - 0) >= 200112) || (defined(__POSIX_VISIBLE) && __POSIX_VISIBLE >= 200112) || (defined(_POSIX_VERSION) && _POSIX_VERSION >= 200112) || __USE_LARGEFILE || (defined(_FILE_OFFSET_BITS) && _FILE_OFFSET_BITS == 64)
 #ifndef HAVE_64BIT_OFFSETS
 #define HAVE_64BIT_OFFSETS
@@ -391,6 +395,15 @@ libretro_vfs_implementation_file *retro_vfs_file_open_impl(
    }
 #endif
 
+#ifdef HAVE_ROMM
+   if (retro_vfs_path_is_romm(path))
+   {
+      stream->scheme    = VFS_SCHEME_ROMM;
+      hints            &= ~RETRO_VFS_FILE_ACCESS_HINT_FREQUENT_ACCESS;
+      stream->hints     = hints;
+   }
+#endif
+
    if (path)
       stream->orig_path = strdup(path);
 
@@ -486,6 +499,13 @@ libretro_vfs_implementation_file *retro_vfs_file_open_impl(
                   goto error;
                }
             }
+            break;
+#endif
+
+#ifdef HAVE_ROMM
+         case VFS_SCHEME_ROMM:
+            if (!(stream->fp = retro_vfs_file_open_romm(path, mode)))
+               goto error;
             break;
 #endif
 
@@ -1001,6 +1021,11 @@ int retro_vfs_stat_impl(const char *path, int32_t *size)
       free(saf_split_result.tree);
       return ret;
    }
+#endif
+
+#ifdef HAVE_ROMM
+   if (retro_vfs_path_is_romm(path))
+      return retro_vfs_stat_romm(path, size);
 #endif
 
    {

@@ -35,6 +35,10 @@
 
 #include "../tasks/tasks_internal.h"
 
+#ifdef HAVE_ROMM
+#include "../romm/romm.h"
+#endif
+
 #define DEFAULT_GFX_THUMBNAIL_STREAM_DELAY  16.66667f * 3
 #define DEFAULT_GFX_THUMBNAIL_FADE_DURATION 166.66667f
 
@@ -269,6 +273,20 @@ static bool gfx_thumbnail_get_path(
 }
 
 
+#ifdef HAVE_ROMM
+/* Asks RomM for the box art of a game on RomM. Returns
+ * false if the entry isn't one */
+static bool gfx_thumbnail_request_romm(playlist_t *playlist,
+      size_t idx, const char *thumbnail_path)
+{
+   const struct playlist_entry *entry = NULL;
+   if (!playlist)
+      return false;
+   playlist_get_index(playlist, idx, &entry);
+   return entry && romm_request_cover(entry->path, thumbnail_path);
+}
+#endif
+
 /* Requests loading of the specified thumbnail
  * - If operation fails, 'thumbnail->status' will be set to
  *   GFX_THUMBNAIL_STATUS_MISSING
@@ -329,6 +347,10 @@ void gfx_thumbnail_request(
                         gfx_thumbnail_handle_upload, thumbnail_tag))
                   thumbnail->status = GFX_THUMBNAIL_STATUS_PENDING;
             }
+#ifdef HAVE_ROMM
+            else if (gfx_thumbnail_request_romm(playlist, idx, thumbnail_path))
+               ; /* it stays missing until RomM's cover is there */
+#endif
 #ifdef HAVE_NETWORKING
             /* Handle on demand thumbnail downloads */
             else if (network_on_demand_thumbnails)

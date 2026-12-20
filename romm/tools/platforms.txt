@@ -1,0 +1,99 @@
+# RetroArch system | platform names on RomM, then folder names | cores, the preferred one first
+# A core with ! is only chosen if one of its BIOS files is there.
+# make_platforms.py turns this into the table the app uses.
+Sony - PlayStation | psx ps1 playstation | swanstation! mednafen_psx_hw! pcsx_rearmed
+Sony - PlayStation Portable | psp psp-minis | ppsspp
+Sega - Saturn | saturn saturnjp | mednafen_saturn! yabasanshiro! yabause
+Sega - Dreamcast | dc dreamcast | flycast
+Sega - Naomi | naomi naomigd | flycast
+Sega - Naomi 2 | naomi2 | flycast
+Atomiswave | atomiswave | flycast
+Sega - Mega-CD - Sega CD | segacd megacd megacdjp segacd32 | genesis_plus_gx picodrive
+Sega - Mega Drive - Genesis | genesis megadrive megadrivejp | genesis_plus_gx picodrive blastem
+Sega - 32X | sega32 sega32x sega32xjp sega32xna | picodrive
+Sega - Master System - Mark III | sms mastersystem mark3 | genesis_plus_gx gearsystem picodrive smsplus
+Sega - Game Gear | gamegear | genesis_plus_gx gearsystem smsplus
+Sega - SG-1000 | sg1000 sg-1000 sc3000 | genesis_plus_gx gearsystem bluemsx
+Sega - PICO | sega-pico pico-sega | genesis_plus_gx picodrive
+Nintendo - Super Nintendo Entertainment System | snes sfam sfc snesna | snes9x bsnes mesen-s
+Nintendo - Satellaview | satellaview | snes9x bsnes
+Nintendo - Sufami Turbo | sufami-turbo sufami | snes9x bsnes
+Nintendo - Nintendo 64 | n64 | mupen64plus_next_gles3 parallel_n64
+Nintendo - Nintendo 64DD | 64dd n64dd | parallel_n64
+Nintendo - Nintendo Entertainment System | nes famicom | mesen fceumm nestopia
+Nintendo - Family Computer Disk System | fds | mesen fceumm nestopia
+Nintendo - Game Boy | gb sgb | gambatte mgba sameboy
+Nintendo - Game Boy Color | gbc | gambatte mgba sameboy
+Nintendo - Game Boy Advance | gba | mgba vbam gpsp
+Nintendo - Nintendo DS | nds | melondsds desmume
+Nintendo - Nintendo DSi | nintendo-dsi | melondsds
+Nintendo - Virtual Boy | virtualboy | mednafen_vb
+Nintendo - Pokemon Mini | pokemon-mini pokemini | pokemini
+Handheld Electronic Game | g-and-w gameandwatch handheld-electronic-lcd lcdgames | gw
+NEC - PC Engine - TurboGrafx 16 | tg16 pcengine | mednafen_pce_fast mednafen_pce geargrafx
+NEC - PC Engine CD - TurboGrafx-CD | turbografx-cd tg-cd pcenginecd | mednafen_pce_fast mednafen_pce geargrafx
+NEC - PC Engine SuperGrafx | supergrafx | mednafen_supergrafx mednafen_pce geargrafx
+NEC - PC-FX | pc-fx pcfx | mednafen_pcfx
+NEC - PC-98 | pc-9800-series pc98 | np2kai nekop2
+NEC - PC-88 | pc-8800-series pc88 | quasi88
+SNK - Neo Geo CD | neo-geo-cd neogeocd neogeocdjp | neocd
+SNK - Neo Geo | neogeoaes neogeomvs neogeo | fbneo geolith
+SNK - Neo Geo Pocket | neo-geo-pocket ngp | mednafen_ngp race
+SNK - Neo Geo Pocket Color | neo-geo-pocket-color ngpc | mednafen_ngp race
+The 3DO Company - 3DO | 3do | opera
+Atari - 2600 | atari2600 | stella stella2014
+Atari - 5200 | atari5200 | a5200 atari800
+Atari - 7800 | atari7800 | prosystem
+Atari - 8-bit Family | atari800 atari8bit atarixe atari-xegs | atari800
+Atari - Jaguar | jaguar atarijaguar | virtualjaguar
+Atari - Jaguar CD | atari-jaguar-cd atarijaguarcd | virtualjaguar
+Atari - Lynx | lynx atarilynx | handy mednafen_lynx
+Atari - ST | atari-st atarist | hatari
+Bandai - WonderSwan | wonderswan | mednafen_wswan
+Bandai - WonderSwan Color | wonderswan-color wonderswancolor | mednafen_wswan
+Coleco - ColecoVision | colecovision | gearcoleco bluemsx
+Mattel - Intellivision | intellivision | freeintv
+Magnavox - Odyssey2 | odyssey-2 odyssey2 | o2em
+Philips - Videopac+ | videopac-g7400 videopac | o2em
+GCE - Vectrex | vectrex | vecx
+Fairchild - Channel F | fairchild-channel-f channelf | freechaf
+Epoch - Super Cassette Vision | epoch-super-cassette-vision scv | emuscv
+Watara - Supervision | supervision | potator
+Creatronic - Mega Duck | mega-duck-slash-cougar-boy megaduck | sameduck
+Arduboy Inc - Arduboy | arduboy | arduous ardens
+Uzebox | uzebox | uzem
+Philips - CD-i | philips-cd-i cdimono1 | same_cdi
+Commodore - Amiga | amiga amiga1200 amiga600 | puae puae2021
+Commodore - CD32 | amiga-cd32 amigacd32 | puae puae2021
+Commodore - CDTV | commodore-cdtv cdtv | puae puae2021
+Commodore - 64 | c64 | vice_x64sc vice_x64 frodo
+Commodore - VIC-20 | vic-20 vic20 | vice_xvic
+Commodore - Plus-4 | c-plus-4 c16 | vice_xplus4
+Commodore - PET | cpet | vice_xpet
+Amstrad - CPC | acpc amstradcpc | cap32 crocods
+Amstrad - GX4000 | amstrad-gx4000 gx4000 | cap32
+Apple - II | appleii apple2 apple | applewin
+Microsoft - MSX | msx msx1 | bluemsx fmsx
+Microsoft - MSX2 | msx2 msx2plus msx-turbo msxturbor | bluemsx fmsx
+Spectravideo - SVI-318 - SVI-328 | spectravideo | bluemsx
+Sinclair - ZX Spectrum | zxs zxspectrum | fuse
+Sinclair - ZX 81 | zx81 | 81
+Sharp - X1 | x1 | x1
+Sharp - X68000 | sharp-x68000 x68000 | px68k
+Thomson - MOTO | thomson-mo5 thomson-to moto to8 | theodore
+Enterprise - 128 | enterprise | ep128emu_core
+DOS | dos | dosbox_pure
+Mobile - J2ME | j2me | squirreljme
+ScummVM | scummvm | scummvm
+RPG Maker | rpg-maker easyrpg | easyrpg
+Infocom - Z-Machine | z-machine zmachine | mojozork
+TIC-80 | tic-80 tic80 | tic80
+WASM-4 | wasm-4 wasm4 | wasm4
+PICO-8 | pico pico8 | retro8
+LowRes NX | lowresnx | lowresnx
+Lutro | lutro | lutro
+ChaiLove | chailove | chailove
+Vircon32 | vircon32 | vircon32
+DOOM | doom | prboom
+FBNeo - Arcade Games | arcade fbneo fba cps cps1 cps2 cps3 consolearcade | fbneo mame2003_plus mame
+MAME | mame mame-advmame mess | mame2003_plus mame fbneo
