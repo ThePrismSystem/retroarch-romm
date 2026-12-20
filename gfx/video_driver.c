@@ -1913,6 +1913,9 @@ void video_driver_lock_new(void)
 void video_driver_set_stub_frame(void)
 {
    video_driver_state_t *video_st = &video_driver_st;
+   /* Android can report a lost focus twice in a row */
+   if (video_st->frame_bak)
+      return;
    video_st->frame_bak            = video_st->current_video->frame;
    video_st->current_video->frame = video_null.frame;
 }
