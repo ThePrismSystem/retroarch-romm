@@ -12007,6 +12007,7 @@ static void materialui_list_insert(void *userdata,
             }
             else if (
                      string_is_equal(label, msg_hash_to_str(MENU_ENUM_LABEL_ONLINE_UPDATER))
+                  || string_is_equal(label, msg_hash_to_str(MENU_ENUM_LABEL_ROMM))
                   || string_is_equal(label, msg_hash_to_str(MENU_ENUM_LABEL_UPDATE_CORE_INFO_FILES))
                   || string_is_equal(label, msg_hash_to_str(MENU_ENUM_LABEL_UPDATE_INSTALLED_CORES))
                   || string_is_equal(label, msg_hash_to_str(MENU_ENUM_LABEL_UPDATE_AUTOCONFIG_PROFILES))

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="romm_prepare_starting">Starting RetroArch…</string>
+    <string name="romm_prepare_connecting">Connecting to RomM…</string>
+    <string name="romm_prepare_core">Downloading the core %1$s…</string>
+    <string name="romm_prepare_saves">Looking for saves on RomM…</string>
+    <string name="romm_prepare_unpacking">Unpacking the disc…</string>
+    <string name="romm_prepare_no_space">Not enough free storage to unpack this game</string>
+    <string name="romm_prepare_failed">The game couldn\'t be started</string>
+    <string name="romm_closed_unreachable">The game was closed because RomM can\'t be reached</string>
+    <string name="romm_update">RetroArch RomM %1$s is available.</string>
+    <string name="romm_update_open">Download page</string>
+    <string name="romm_update_later">Later</string>
+    <string name="romm_close_game">Close game</string>
+    <string name="romm_prepare_no_core">No core is known for this game</string>
+
+    <style name="Theme.RomM.Prepare" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="Theme.RomM.Overlay" parent="Theme.Material3.Dark.NoActionBar" />
+</resources>

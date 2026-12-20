@@ -171,6 +171,13 @@ ifeq ($(HAVE_SAF),1)
    DEFINES += -DHAVE_SAF
 endif
 
+ifeq ($(HAVE_ROMM),1)
+   # _BSD_SOURCE declares funopen64
+   DEFINES += -DHAVE_ROMM -D_BSD_SOURCE
+   LOCAL_WHOLE_STATIC_LIBRARIES := romm-source
+   LOCAL_SHARED_LIBRARIES := romm
+endif
+
 DEFINES += -DFLAC_PACKAGE_VERSION="\"retroarch\"" \
 	   -DHAVE_LROUND \
 	   -DFLAC__HAS_OGG=0
@@ -226,3 +233,7 @@ ifneq ($(SANITIZER),)
 endif
 
 include $(BUILD_SHARED_LIBRARY)
+
+ifeq ($(HAVE_ROMM),1)
+include $(LOCAL_PATH)/../../phoenix-romm/jni/romm.mk
+endif

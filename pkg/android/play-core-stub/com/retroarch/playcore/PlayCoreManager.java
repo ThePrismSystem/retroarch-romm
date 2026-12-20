@@ -17,6 +17,7 @@ public class PlayCoreManager {
     }
 
     public void onCreate(RetroActivityCommon newActivity) {}
+    public boolean onNewIntent(android.content.Intent intent) { return false; }
     public void onDestroy() {}
 
     public String[] getInstalledModules() {

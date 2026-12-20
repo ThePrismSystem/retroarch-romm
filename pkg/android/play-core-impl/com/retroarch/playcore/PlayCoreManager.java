@@ -69,6 +69,7 @@ public class PlayCoreManager {
         manager.registerListener(listener);
     }
 
+    public boolean onNewIntent(android.content.Intent intent) { return false; }
     public void onDestroy() {
         SplitInstallManager manager = SplitInstallManagerFactory.create(activity);
         manager.unregisterListener(listener);

@@ -363,6 +363,34 @@ bool android_input_can_be_keyboard(void *data, int port)
     return android_input_can_be_keyboard_jni(device->id);
 }
 
+#ifdef HAVE_ROMM
+/* RetroArch's thread can wait for a game's data for as
+ * long as the server is gone, and Android takes an app
+ * that leaves its input waiting for frozen. Another
+ * thread takes the input then */
+static slock_t *android_take_lock     = NULL;
+static android_input_t *android_taker = NULL;
+
+static void android_input_set_taker(android_input_t *android)
+{
+   if (!android_take_lock)
+      android_take_lock = slock_new();
+   slock_lock(android_take_lock);
+   android_taker = android;
+   slock_unlock(android_take_lock);
+}
+
+void android_input_take(void)
+{
+   struct android_app *android_app = (struct android_app*)g_android;
+   if (!android_take_lock || !slock_try_lock(android_take_lock))
+      return;
+   if (android_taker && android_app->inputQueue)
+      android_input_poll_input(android_taker);
+   slock_unlock(android_take_lock);
+}
+#endif
+
 static void android_input_poll_main_cmd(void)
 {
    int8_t cmd;
@@ -383,6 +411,10 @@ static void android_input_poll_main_cmd(void)
          break;
 
       case APP_CMD_INPUT_CHANGED:
+#ifdef HAVE_ROMM
+         if (android_take_lock)
+            slock_lock(android_take_lock);
+#endif
          slock_lock(android_app->mutex);
 
          if (android_app->inputQueue)
@@ -397,6 +429,10 @@ static void android_input_poll_main_cmd(void)
 
          scond_broadcast(android_app->cond);
          slock_unlock(android_app->mutex);
+#ifdef HAVE_ROMM
+         if (android_take_lock)
+            slock_unlock(android_take_lock);
+#endif
 
          break;
 
@@ -620,6 +656,9 @@ static void *android_input_init(const char *joypad_driver)
 
    android_app->input_alive = true;
 
+#ifdef HAVE_ROMM
+   android_input_set_taker(android);
+#endif
    return android;
 }
 
@@ -1638,13 +1677,19 @@ static void android_input_poll(void *data)
    settings_t            *settings = config_get_ptr();
 
    while ((ident =
-            ALooper_pollAll(settings->uints.input_block_timeout,
+            ALooper_pollOnce(settings->uints.input_block_timeout,
                NULL, NULL, NULL)) >= 0)
    {
       switch (ident)
       {
          case LOOPER_ID_INPUT:
+#ifdef HAVE_ROMM
+            slock_lock(android_take_lock);
+#endif
             android_input_poll_input(android);
+#ifdef HAVE_ROMM
+            slock_unlock(android_take_lock);
+#endif
             break;
          case LOOPER_ID_USER:
             android_input_poll_user(android);
@@ -1879,6 +1924,10 @@ static void android_input_free_input(void *data)
    struct android_app *android_app = (struct android_app*)g_android;
    if (!android)
       return;
+
+#ifdef HAVE_ROMM
+   android_input_set_taker(NULL);
+#endif
 
    if (android_app->sensorManager &&
        android_app->sensorEventQueue)

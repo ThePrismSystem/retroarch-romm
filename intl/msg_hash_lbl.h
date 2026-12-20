@@ -2747,6 +2747,10 @@ MSG_HASH(
    "online_updater"
    )
 MSG_HASH(
+   MENU_ENUM_LABEL_ROMM,
+   "romm"
+   )
+MSG_HASH(
    MENU_ENUM_LABEL_ONSCREEN_DISPLAY_SETTINGS,
    "onscreen_display_settings"
    )

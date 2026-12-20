@@ -221,6 +221,10 @@
 #include "lakka.h"
 #endif
 
+#ifdef HAVE_ROMM
+#include "romm/romm.h"
+#endif
+
 #define _PSUPP(var, name, desc) printf("  %s:\n\t\t%s: %s\n", name, desc, var ? "yes" : "no")
 
 #define FAIL_CPU(simd_type) do { \
@@ -6063,6 +6067,10 @@ int rarch_main(int argc, char *argv[], void *data)
       ret = runloop_iterate();
 
       task_queue_check();
+
+#ifdef HAVE_ROMM
+      romm_iterate();
+#endif
 
 #ifdef HAVE_MIST
    steam_poll();

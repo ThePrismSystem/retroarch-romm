@@ -101,6 +101,11 @@
 #include "../network/presence.h"
 #endif
 
+#ifdef HAVE_ROMM
+#include <vfs/vfs_implementation_romm.h>
+#include "../romm/romm.h"
+#endif
+
 #define MAX_ARGS 32
 
 typedef struct content_stream content_stream_t;
@@ -933,6 +938,9 @@ static bool content_file_load(
       const char *content_path = NULL;
       uint8_t *content_data    = NULL;
       size_t content_size      = 0;
+#ifdef HAVE_ROMM
+      char romm_copy[PATH_MAX_LENGTH];
+#endif
       const char *valid_exts   = special
             ? special->roms[i].valid_extensions
             : content_ctx->valid_extensions;
@@ -986,6 +994,15 @@ static bool content_file_load(
          }
          else
          {
+#ifdef HAVE_ROMM
+            if (   retro_vfs_path_is_romm(content_path)
+                && romm_unpacked(content_path, content_ctx->directory_cache,
+                     romm_copy, sizeof(romm_copy)))
+            {
+               content_path       = romm_copy;
+               content_compressed = false;
+            }
+#endif
 #ifdef HAVE_COMPRESSION
             /* If this is compressed content and need_fullpath
              * is true, extract it to a temporary file */
@@ -994,6 +1011,27 @@ static bool content_file_load(
                 && !content_file_extract_from_archive(content_ctx, p_content,
                      valid_exts, &content_path, err_string))
                return false;
+#endif
+#ifdef HAVE_ROMM
+            if (   retro_vfs_path_is_romm(content_path)
+                && !runloop_state_get_ptr()->system.supports_vfs)
+            {
+               RARCH_LOG("[Content] Core does not support VFS"
+                     " - copying to cache directory...\n");
+               if (   string_is_empty(content_ctx->directory_cache)
+                   || !romm_local_copy(content_path,
+                        content_ctx->directory_cache, romm_copy,
+                        sizeof(romm_copy)))
+               {
+                  char msg[PATH_MAX_LENGTH];
+                  snprintf(msg, sizeof(msg), "%s: \"%s\".\n",
+                        msg_hash_to_str(MSG_COULD_NOT_READ_CONTENT_FILE),
+                        content_path);
+                  *err_string = strdup(msg);
+                  return false;
+               }
+               content_path = romm_copy;
+            }
 #endif
 #ifdef __WINRT__
             /* TODO: When support for the 'actual' VFS is added,
@@ -2017,6 +2055,11 @@ bool task_push_load_content_from_playlist_from_menu(
    uint32_t rarch_flags                       = retroarch_get_flags();
 #endif
 
+#ifdef HAVE_ROMM
+   if (romm_hold_launch(core_path, fullpath, label))
+      return true;
+#endif
+
    content_ctx.flags     = 0;
 
    if (check_firmware_before_loading)
@@ -2396,6 +2439,14 @@ bool task_push_load_content_with_new_core_from_menu(
    const char *path_dir_system                = settings->paths.directory_system;
 #ifndef HAVE_DYNAMIC
    bool force_core_reload                     = settings->bools.always_reload_core_on_run_content;
+#endif
+
+#ifdef HAVE_ROMM
+   if (romm_hold_launch(core_path, fullpath, NULL))
+      return true;
+#endif
+
+#ifndef HAVE_DYNAMIC
    /* Check whether specified core is already loaded
     * > If so, we can skip loading the core and
     *   just load the content directly */
@@ -2728,6 +2779,10 @@ bool task_push_load_content_with_core(
       retro_task_callback_t cb,
       void *user_data)
 {
+#ifdef HAVE_ROMM
+   if (romm_hold_launch(path_get(RARCH_PATH_CORE), fullpath, NULL))
+      return true;
+#endif
    path_set(RARCH_PATH_CONTENT, fullpath);
    return task_load_content_internal_wrap(content_info, type, false);
 }

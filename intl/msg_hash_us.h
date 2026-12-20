@@ -16273,6 +16273,14 @@ MSG_HASH(
    "Open another directory using the system file picker"
    )
 MSG_HASH(
+   MENU_ENUM_LABEL_VALUE_ROMM,
+   "RomM"
+   )
+MSG_HASH(
+   MENU_ENUM_SUBLABEL_ROMM,
+   "Play the games on your RomM server, and keep their saves there."
+   )
+MSG_HASH(
    MENU_ENUM_LABEL_VALUE_VIDEO_FILTER_FLICKER,
    "Flicker filter"
    )

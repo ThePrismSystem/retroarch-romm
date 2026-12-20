@@ -1086,6 +1086,10 @@ FILE
 #include "../libretro-common/vfs/vfs_implementation_saf.c"
 #endif
 
+#ifdef HAVE_ROMM
+#include "../libretro-common/vfs/vfs_implementation_romm.c"
+#endif
+
 #include "../libretro-common/string/stdstring.c"
 #include "../libretro-common/file/nbio/nbio_stdio.c"
 #if defined(__linux__)
@@ -1723,4 +1727,11 @@ GAME AI
 ============================================================ */
 #if defined(HAVE_GAME_AI)
 #include "../ai/game_ai.c"
+#endif
+
+#ifdef HAVE_ROMM
+/*============================================================
+ROMM
+============================================================ */
+#include "../romm/romm_android.c"
 #endif

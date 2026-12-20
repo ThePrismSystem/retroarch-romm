@@ -278,3 +278,9 @@ gfx/drivers/rsx_shaders/modern_opaque.fpo
 gfx/drivers/rsx_shaders/modern_opaque.vpo
 pkg/psl1ght/pkg/USRDIR/shaders_cg/
 !pkg/psl1ght/pkg/USRDIR/system/
+
+# RomM: local design notes, the engine build and the assets of the RetroArch release
+docs/superpowers/
+pkg/android/phoenix-romm/sdk/
+pkg/android/phoenix-romm/assets/
+romm/tests/build/

@@ -97,6 +97,10 @@
 
 #include "platform_unix.h"
 
+#ifdef HAVE_ROMM
+#include "../../romm/romm.h"
+#endif
+
 #ifdef ANDROID
 static void frontend_unix_set_sustained_performance_mode(bool on);
 
@@ -608,6 +612,12 @@ bool test_permissions(const char *path)
 static void frontend_android_shutdown(bool unused)
 {
    (void)unused;
+#ifdef HAVE_ROMM
+   romm_shutdown();
+   /* exit() would take away what the other threads
+    * of the app still use. */
+   _exit(0);
+#endif
    /* Cleaner approaches don't work sadly. */
    exit(0);
 }
@@ -1717,7 +1727,14 @@ static void frontend_unix_get_env(int *argc,
                   parent_path, "thumbnails",
                   sizeof(g_defaults.dirs[DEFAULT_DIR_THUMBNAILS]));
             fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_PLAYLIST],
-                  parent_path, "playlists",
+                  parent_path,
+#ifdef HAVE_ROMM
+                  /* RetroArch can be installed too, and shares the folder.
+                   * It couldn't open the games on RomM. */
+                  "playlists-romm",
+#else
+                  "playlists",
+#endif
                   sizeof(g_defaults.dirs[DEFAULT_DIR_PLAYLIST]));
             fill_pathname_join(g_defaults.dirs[DEFAULT_DIR_CHEATS],
                   parent_path, "cheats",

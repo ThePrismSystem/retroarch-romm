@@ -110,6 +110,11 @@
 #include "../../steam/steam.h"
 #endif
 
+#ifdef HAVE_ROMM
+#include <vfs/vfs_implementation_romm.h>
+#include "../../romm/romm.h"
+#endif
+
 enum
 {
    ACTION_OK_LOAD_PRESET = 0,
@@ -2761,6 +2766,24 @@ static int action_ok_playlist_entry_collection(const char *path,
    /* Cache entry label */
    if (!string_is_empty(entry->label))
       strlcpy(content_label, entry->label, sizeof(content_label));
+
+#ifdef HAVE_ROMM
+   /* The app finds a core for a game on RomM if
+    * none is set, so no need to ask */
+   if (retro_vfs_path_is_romm(content_path))
+   {
+      int ret   = -1;
+      core_info = playlist_entry_has_core(entry)
+            ? playlist_entry_get_core_info(entry)
+            : playlist_get_default_core_info(playlist);
+      if (romm_start(core_info ? core_info->path : NULL,
+               content_path, content_label))
+         ret    = 0;
+      if (playlist_initialized)
+         playlist_free(tmp_playlist);
+      return ret;
+   }
+#endif
 
    /* Get core path */
    if (!playlist_entry_has_core(entry))
@@ -6688,6 +6711,15 @@ static int action_ok_open_uwp_permission_settings(const char *path,
    return 0;
 }
 
+#ifdef HAVE_ROMM
+static int action_ok_romm(const char *path,
+   const char *label, unsigned type, size_t idx, size_t entry_idx)
+{
+   romm_show_settings();
+   return 0;
+}
+#endif
+
 static int action_ok_open_picker(const char *path,
    const char *label, unsigned type, size_t idx, size_t entry_idx)
 {
@@ -9341,6 +9373,9 @@ static int menu_cbs_init_bind_ok_compare_label(menu_file_list_cbs_t *cbs,
          {MENU_ENUM_LABEL_MENU_FILE_BROWSER_SETTINGS,          action_ok_menu_file_browser_list},
          {MENU_ENUM_LABEL_FILE_BROWSER_OPEN_UWP_PERMISSIONS,   action_ok_open_uwp_permission_settings},
          {MENU_ENUM_LABEL_FILE_BROWSER_OPEN_PICKER,            action_ok_open_picker},
+#ifdef HAVE_ROMM
+         {MENU_ENUM_LABEL_ROMM,                                action_ok_romm},
+#endif
          {MENU_ENUM_LABEL_RETRO_ACHIEVEMENTS_SETTINGS,         action_ok_retro_achievements_list},
          {MENU_ENUM_LABEL_CHEEVOS_APPEARANCE_SETTINGS,         action_ok_cheevos_appearance_list},
          {MENU_ENUM_LABEL_CHEEVOS_VISIBILITY_SETTINGS,         action_ok_cheevos_visibility_list},
