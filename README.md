@@ -1,3 +1,40 @@
+# This fork: RetroArch RomM
+
+RetroArch RomM adds [RomM](https://github.com/rommapp/romm) to the Android version of RetroArch. Sign in to your RomM server under RomM in the main menu, and the games in your RomM library show up in RetroArch's playlists beside the ones on the device. They stream while you play, through [RomM-On-Demand](https://github.com/ThePrismSystem/RomM-On-Demand), so nothing has to be copied to the device first.
+
+- It has playlists for 96 systems. [platforms.txt](romm/tools/platforms.txt) lists them with the platform names RomM uses and the cores that play them.
+- A game starts with the first of those cores that is installed. If none is, the app downloads one. A core that you set for a playlist or a game is used instead.
+- Some games have to be copied to RetroArch's cache folder before they start: discs that are kept in a `.zip` with their tracks, and games for cores that can only open normal files. The folder holds one such game at a time.
+- A game that is both on the device and in RomM shows once, as the local copy. A game with several discs and an `.m3u` file shows once too.
+- Saves and save states (slots 0 to 9) sync with RomM, also for games on the device that RomM has under the same name. RomM's save comes down before the game starts and the device's save goes up when it stops. When RomM has a save this device hasn't seen, you pick which one to play with.
+- PSP and Dreamcast saves are named after the disc's ID. The app learns a game's ID the first time the game saves or a save comes from RomM. For Dreamcast it sets Flycast to one memory card for each game, unless Flycast already has options on the device.
+- RomM's covers are downloaded when the menu shows the game.
+- Streamed data stays in a RAM cache and in a storage cache on internal storage or an SD card.
+- The app keeps the order in which a game reads its data at the start as a private note of the game in RomM (tag `read-order`), so its first start on another device loads faster. It adds the note after 150 seconds of play if the game has none for these files.
+- "Show RomM Streaming Stats" in the RomM settings shows how much of the game is cached, the download speed and any waits on the network.
+
+It installs beside RetroArch as its own app (`io.github.theprismsystem.retroarchromm`). Both use the saves, save states and system files in the `RetroArch` folder. This app's playlists are in `RetroArch/playlists-romm`, because RetroArch can't open the games on RomM; it copies RetroArch's own playlists there when it first starts.
+
+A launcher can start any game on RomM, whether the app is running or not:
+
+```sh
+am start -n io.github.theprismsystem.retroarchromm/com.retroarch.browser.retroactivity.RetroActivityFuture \
+  --es ROM 'romm://<file id>/<file name>'
+```
+
+The file ID is the `id` of an entry in `files` in RomM's API. `--es LIBRETRO <core>` picks a core by name, such as `snes9x`.
+
+The app offers this repository's releases once they're out. Release tags name the RetroArch release they are based on, such as `v1.22.2-romm.1`. The other platforms are unchanged and not released here; please don't report problems with this fork to RetroArch.
+
+To build it you need the Android SDK with NDK 27.3.13750724 and CMake 3.25 or newer, Java 17 and Ninja:
+
+```sh
+git submodule update --init --recursive
+deps/RomM-On-Demand/android/build-libromm.sh arm64-v8a pkg/android/phoenix-romm/sdk
+pkg/android/phoenix-romm/fetch-assets.sh
+cd pkg/android/phoenix-romm && ./gradlew assembleRelease -Promm.abi=arm64-v8a
+```
+
 [![Build Status](https://travis-ci.org/libretro/RetroArch.svg?branch=master)](https://travis-ci.org/libretro/RetroArch)
 [![Coverity Scan Build Status](https://scan.coverity.com/projects/8936/badge.svg)](https://scan.coverity.com/projects/retroarch)
 [![Crowdin](https://badges.crowdin.net/retroarch/localized.svg)](https://crowdin.com/project/retroarch)
