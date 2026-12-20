@@ -11,11 +11,13 @@ import io.github.theprismsystem.romm.RomMGameLink
 import io.github.theprismsystem.romm.RomMManager
 import io.github.theprismsystem.retroarchromm.Playlists.Result
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
@@ -46,6 +48,11 @@ object RomMLibrary {
                 runCatching { updateNow() }.onFailure { Log.e(TAG, "Updating the playlists failed", it) }
             }
         }
+    }
+
+    /** Reads the library again, and returns once its games can be started. */
+    suspend fun refresh() = withContext(Dispatchers.IO) {
+        if (RomMManager.refreshLibrary()) RommNative.setFiles(GameFiles.nativeList(RomMManager.files))
     }
 
     /** Waits until RetroArch's native side knows the files of the stored library. */

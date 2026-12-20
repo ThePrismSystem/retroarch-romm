@@ -66,6 +66,11 @@ class RomMPrepareActivity : AppCompatActivity() {
         if (isRomM && RomMManager.fileForPath(launch.path) == null) {
             status.setText(R.string.romm_prepare_connecting)
             withContext(Dispatchers.IO) { RomMManager.ensureConnected() }
+            // A launcher can know a game that RomM got after the library was last read.
+            if (RomMManager.isConnected() && RomMManager.fileForPath(launch.path) == null) {
+                status.setText(R.string.romm_prepare_library)
+                RomMLibrary.refresh()
+            }
         }
 
         val cores = checkNotNull(RetroArch.folders).cores

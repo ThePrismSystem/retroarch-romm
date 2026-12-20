@@ -2,6 +2,7 @@
 <resources>
     <string name="romm_prepare_starting">Starting RetroArch…</string>
     <string name="romm_prepare_connecting">Connecting to RomM…</string>
+    <string name="romm_prepare_library">Looking for new games on RomM…</string>
     <string name="romm_prepare_core">Downloading the core %1$s…</string>
     <string name="romm_prepare_saves">Looking for saves on RomM…</string>
     <string name="romm_prepare_unpacking">Unpacking the disc…</string>
