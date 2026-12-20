@@ -48,6 +48,10 @@
 #include <retro_miscellaneous.h>
 #include <encodings/utf.h>
 
+#ifdef HAVE_ROMM
+#include <vfs/vfs_implementation_romm.h>
+#endif
+
 #ifdef _WIN32
 #include <direct.h>
 #else
@@ -703,6 +707,10 @@ bool path_is_absolute(const char *path)
    {
       if (path[0] == '/')
          return true;
+#ifdef HAVE_ROMM
+      if (retro_vfs_path_is_romm(path))
+         return true;
+#endif
 #if defined(_WIN32)
       /* Many roads lead to Rome...
        * Note: Drive letter can only be 1 character long */
@@ -739,6 +747,10 @@ bool path_is_absolute(const char *path)
  **/
 char *path_resolve_realpath(char *s, size_t len, bool resolve_symlinks)
 {
+#ifdef HAVE_ROMM
+   if (retro_vfs_path_is_romm(s))
+      return s;
+#endif
 #if !defined(RARCH_CONSOLE) && defined(RARCH_INTERNAL)
 #ifdef _WIN32
    char *ret         = NULL;
