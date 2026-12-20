@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RomM's sign-in only works on this device, and its cache can take several gigabytes. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="romm.xml" />
+    <exclude domain="file" path="RomM" />
+</full-backup-content>

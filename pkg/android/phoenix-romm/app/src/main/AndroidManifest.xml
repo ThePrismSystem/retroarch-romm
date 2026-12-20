@@ -3,7 +3,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- The player is asked before a RomM server without HTTPS is used. -->
-    <application android:usesCleartextTraffic="true">
+    <application
+        android:dataExtractionRules="@xml/romm_data_extraction_rules"
+        android:fullBackupContent="@xml/romm_backup_rules"
+        android:usesCleartextTraffic="true">
         <activity
             android:name="io.github.theprismsystem.retroarchromm.RomMPrepareActivity"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
